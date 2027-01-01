@@ -34,36 +34,8 @@ python eval_video.py              # record a rollout for a trained run
 ```
 
 ## References
-@article{towers2024gymnasium,
-  title={Gymnasium: A Standard Interface for Reinforcement Learning Environments},
-  author={Towers, Mark and Kwiatkowski, Ariel and Terry, Jordan and Balis, John U and De Cola, Gianluca and Deleu, Tristan and Goul{\~a}o, Manuel and Kallinteris, Andreas and Krimmel, Markus and KG, Arjun and others},
-  journal={arXiv preprint arXiv:2407.17032},
-  year={2024}
-}
 
-https://stable-baselines3.readthedocs.io/en/master/guide/vec_envs.html
-
-Potential based rewards (Improve: learning speed)(same optimal solution but avoids local minima)
-@inproceedings{10.5555/645528.657613,
-author = {Ng, Andrew Y. and Harada, Daishi and Russell, Stuart J.},
-title = {Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping},
-year = {1999},
-isbn = {1558606122},
-publisher = {Morgan Kaufmann Publishers Inc.},
-address = {San Francisco, CA, USA},
-booktitle = {Proceedings of the Sixteenth International Conference on Machine Learning},
-pages = {278–287},
-numpages = {10},
-series = {ICML '99}
-}
-
-
-@misc{andrychowicz2020mattersonpolicyreinforcementlearning,
-      title={What Matters In On-Policy Reinforcement Learning? A Large-Scale Empirical Study}, 
-      author={Marcin Andrychowicz and Anton Raichuk and Piotr Stańczyk and Manu Orsini and Sertan Girgin and Raphael Marinier and Léonard Hussenot and Matthieu Geist and Olivier Pietquin and Marcin Michalski and Sylvain Gelly and Olivier Bachem},
-      year={2020},
-      eprint={2006.05990},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2006.05990}, 
-}
+- Towers et al., *Gymnasium: A Standard Interface for Reinforcement Learning Environments*, 2024. [arXiv:2407.17032](https://arxiv.org/abs/2407.17032)
+- Ng, Harada and Russell, *Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping*, ICML 1999
+- Andrychowicz et al., *What Matters In On-Policy Reinforcement Learning? A Large-Scale Empirical Study*, 2020. [arXiv:2006.05990](https://arxiv.org/abs/2006.05990)
+- [Stable-Baselines3 vectorized environments guide](https://stable-baselines3.readthedocs.io/en/master/guide/vec_envs.html)
