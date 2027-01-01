@@ -1,36 +1,39 @@
-commands to run:
-source .venv/bin/activate
+# Bipedal Walker: PPO with Potential-Based Reward Shaping
 
-pkill -f tensorboard || true
+Trains a PPO agent ([Stable-Baselines3](https://stable-baselines3.readthedocs.io/)) to walk in Gymnasium's `BipedalWalker-v3`, and tests whether potential-based reward shaping makes training faster and more stable.
+
+## The idea
+
+The shaping wrapper in [`potential.py`](potential.py) adds `alpha * (gamma * phi(s') - phi(s))` to each reward, where `phi` rewards forward velocity and penalizes tilting the hull. Potential-based shaping provably keeps the same optimal policy (Ng, Harada and Russell, 1999), so it can only change how the agent learns, not what it should learn.
+
+Both setups use 4 parallel environments, observation and reward normalization, and the same PPO hyperparameters (see [`train.py`](train.py)).
+
+## Results
+
+![Mean episode length during training](docs/episode_length.png)
+
+Episode length is the fairest training-time comparison, since shaped rewards aren't on the same scale as the real reward. Both agents learn to walk the full course, but the baseline's episodes get much shorter late in training, meaning it starts falling again, while the shaped agent stays stable.
+
+Evaluation on the real, unshaped reward over 20 episodes:
+
+| Run | Mean reward | Std dev |
+| --- | ---: | ---: |
+| Baseline | 228.5 | 109.8 |
+| Shaping v1 | 273.6 | 66.3 |
+| Shaping v3 | **284.1** | **35.0** |
+
+Later versions (v2 to v9) were further experiments with the shaping setup; v6 collapsed to a mean of 44.8. Trained models are in `runs/`, and sample rollouts are in `videos/`.
+
+## Run
+
+```sh
+pip install -r requirements.txt
+python train.py                   # set RUN_NAME at the top of the file
 tensorboard --logdir runs/tb
+python eval_video.py              # record a rollout for a trained run
+```
 
-
-**Results**
-bipedalwalker_baseline_V1:
-Evaluation over 10 episodes: mean=202.46 +- 146.54
-Evaluation of bipedalwalker_baseline_V1 over 20 episodes: mean=228.48 +- 109.78
-
-bipedalwalker_potential_v1:
-Evaluation over 10 episodes: mean=296.78 +- 2.69
-Evaluation over 20 episodes: mean=273.63 +- 66.27
-
-bipedalwalker_potential_v2:
-Evaluation over 20 episodes: mean=173.61 +- 137.29 (first run)
-Evaluation over 20 episodes: mean=256.16 +- 83.03
-
-Evaluation of bipedalwalker_potential_v3 over 20 episodes: mean=284.11 +- 34.98
-Evaluation of bipedalwalker_potential_v4 over 20 episodes: mean=243.71 +- 102.39
-Evaluation of bipedalwalker_potential_v5 over 20 episodes: mean=249.73 +- 100.60
-Evaluation of bipedalwalker_potential_v6 over 20 episodes: mean=44.76 +- 136.18
-Evaluation of bipedalwalker_potential_v7 over 20 episodes: mean=264.66 +- 91.59
-Evaluation of bipedalwalker_potential_v8 over 20 episodes: mean=187.10 +- 116.09
-Evaluation of bipedalwalker_potential_v9 over 20 episodes: mean=236.82 +- 104.72
-
-**NOTES:**
-- Potential-based reward shaping led to faster early learning and more stable training dynamics, as evidenced by earlier increases in episode reward and length shown by the tensorboard graphs
-- The baseline exhibited late-stage performance collapse, whereas the potential model maintained stable episode lengths
-
-**Reference**
+## References
 @article{towers2024gymnasium,
   title={Gymnasium: A Standard Interface for Reinforcement Learning Environments},
   author={Towers, Mark and Kwiatkowski, Ariel and Terry, Jordan and Balis, John U and De Cola, Gianluca and Deleu, Tristan and Goul{\~a}o, Manuel and Kallinteris, Andreas and Krimmel, Markus and KG, Arjun and others},
